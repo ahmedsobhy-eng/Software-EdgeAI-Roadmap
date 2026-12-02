@@ -1,6 +1,4 @@
-import re
 import tkinter as tk
-from tkinter import ttk
 
 
 def merge_sort(numbers):
@@ -109,102 +107,57 @@ def count_triangular_triplets(nums, start=None, end=None, return_triplets=False)
 def run_gui():
     root = tk.Tk()
     root.title("Triangle Triplet Analyzer")
-    root.geometry("900x760")
-    root.minsize(760, 680)
-    root.configure(bg="#f3f6fb")
+    root.geometry("760x690")
+    root.configure(bg="#eef2f7")
 
-    style = ttk.Style(root)
-    style.theme_use("clam")
-    style.configure("TFrame", background="#f3f6fb")
-    style.configure("Panel.TFrame", background="#ffffff")
-    style.configure("TLabel", background="#f3f6fb", foreground="#1b263b", font=("Segoe UI", 10))
-    style.configure("Panel.TLabel", background="#ffffff", foreground="#1b263b", font=("Segoe UI", 10))
-    style.configure("Muted.TLabel", background="#f3f6fb", foreground="#64748b", font=("Segoe UI", 9))
-    style.configure("PanelMuted.TLabel", background="#ffffff", foreground="#64748b", font=("Segoe UI", 9))
-    style.configure("Title.TLabel", background="#14213d", foreground="#ffffff", font=("Segoe UI", 22, "bold"))
-    style.configure("Subtitle.TLabel", background="#14213d", foreground="#dbe4f0", font=("Segoe UI", 10))
-    style.configure("Count.TLabel", background="#ffffff", foreground="#2563eb", font=("Segoe UI", 32, "bold"))
-    style.configure("Accent.TButton", font=("Segoe UI", 10, "bold"), padding=(16, 10),
-                    background="#2563eb", foreground="#ffffff")
-    style.map("Accent.TButton", background=[("active", "#1d4ed8")])
-    style.configure("Small.TButton", font=("Segoe UI", 9), padding=(10, 6))
-    style.configure("Treeview", font=("Segoe UI", 10), rowheight=28,
-                    background="#ffffff", fieldbackground="#ffffff")
-    style.configure("Treeview.Heading", font=("Segoe UI", 9, "bold"), background="#eaf0f8")
-
-    header = tk.Frame(root, bg="#14213d", padx=30, pady=22)
+    header = tk.Frame(root, bg="#183153", padx=24, pady=18)
     header.pack(fill="x")
-    ttk.Label(header, text="Triangle Triplet Analyzer", style="Title.TLabel").pack(anchor="w")
-    ttk.Label(
-        header,
-        text="Find unique groups of three side lengths that can form a triangle.",
-        style="Subtitle.TLabel",
-    ).pack(anchor="w", pady=(4, 0))
+    tk.Label(header, text="Triangle Triplet Analyzer", bg="#183153", fg="white",
+             font=("Arial", 20, "bold")).pack(anchor="w")
+    tk.Label(header, text="Find groups of side lengths that form triangles.",
+             bg="#183153", fg="#dbeafe", font=("Arial", 10)).pack(anchor="w", pady=(4, 0))
 
-    content = ttk.Frame(root, padding=(26, 20))
-    content.pack(fill="both", expand=True)
+    body = tk.Frame(root, bg="#eef2f7", padx=24, pady=18)
+    body.pack(fill="both", expand=True)
 
-    input_panel = ttk.Frame(content, style="Panel.TFrame", padding=18)
+    input_panel = tk.Frame(body, bg="white", padx=16, pady=14)
     input_panel.pack(fill="x")
-    ttk.Label(input_panel, text="Input numbers", style="Panel.TLabel",
-              font=("Segoe UI", 13, "bold")).pack(anchor="w")
-    ttk.Label(input_panel, text="Enter values separated by commas or spaces.",
-              style="PanelMuted.TLabel").pack(anchor="w", pady=(3, 10))
+    tk.Label(input_panel, text="Numbers", bg="white", fg="#183153",
+             font=("Arial", 12, "bold")).pack(anchor="w")
+    tk.Label(input_panel, text="Separate values with commas or spaces.",
+             bg="white", fg="#64748b").pack(anchor="w", pady=(2, 8))
 
-    numbers_box = tk.Text(input_panel, height=3, wrap="word", font=("Consolas", 12),
-                          relief="solid", bd=1, padx=10, pady=8,
-                          bg="#fbfdff", fg="#1b263b", insertbackground="#1b263b")
+    numbers_box = tk.Text(input_panel, height=2, font=("Consolas", 12), wrap="word",
+                          bd=1, relief="solid", padx=8, pady=6)
     numbers_box.pack(fill="x")
 
-    range_row = ttk.Frame(input_panel, style="Panel.TFrame")
-    range_row.pack(fill="x", pady=(14, 8))
-    ttk.Label(range_row, text="Start index (optional)", style="Panel.TLabel").grid(row=0, column=0, sticky="w")
-    ttk.Label(range_row, text="End index (optional)", style="Panel.TLabel").grid(row=0, column=1, sticky="w", padx=(14, 0))
-    start_entry = ttk.Entry(range_row, width=15)
-    end_entry = ttk.Entry(range_row, width=15)
-    start_entry.grid(row=1, column=0, sticky="w", pady=(4, 0))
-    end_entry.grid(row=1, column=1, sticky="w", padx=(14, 0), pady=(4, 0))
-    ttk.Label(range_row, text="Indexes start at 0. Leave both blank to use the full list.",
-              style="PanelMuted.TLabel").grid(row=1, column=2, sticky="w", padx=(18, 0))
+    range_row = tk.Frame(input_panel, bg="white")
+    range_row.pack(anchor="w", pady=10)
+    tk.Label(range_row, text="Start index:", bg="white").grid(row=0, column=0, sticky="w")
+    start_entry = tk.Entry(range_row, width=8)
+    start_entry.grid(row=0, column=1, padx=(5, 14))
+    tk.Label(range_row, text="End index:", bg="white").grid(row=0, column=2, sticky="w")
+    end_entry = tk.Entry(range_row, width=8)
+    end_entry.grid(row=0, column=3, padx=(5, 10))
+    tk.Label(range_row, text="(optional, indexes start at 0)", bg="white", fg="#64748b").grid(row=0, column=4)
 
     show_triplets = tk.BooleanVar(value=True)
-    ttk.Checkbutton(input_panel, text="Show the valid triplets", variable=show_triplets).pack(anchor="w", pady=(5, 14))
+    tk.Checkbutton(input_panel, text="Show valid triplets", variable=show_triplets,
+                   bg="white", activebackground="white").pack(anchor="w", pady=(0, 10))
 
-    button_row = ttk.Frame(input_panel, style="Panel.TFrame")
-    button_row.pack(fill="x")
-    status_label = ttk.Label(button_row, text="Choose an example or enter your own numbers.",
-                             style="PanelMuted.TLabel")
-    status_label.pack(side="left", fill="x", expand=True)
-
-    result_row = ttk.Frame(content)
-    result_row.pack(fill="x", pady=(16, 12))
-    count_card = ttk.Frame(result_row, style="Panel.TFrame", padding=(18, 12))
-    count_card.pack(side="left", fill="both", expand=True, padx=(0, 8))
-    ttk.Label(count_card, text="UNIQUE TRIANGLES", style="PanelMuted.TLabel",
-              font=("Segoe UI", 9, "bold")).pack(anchor="w")
-    count_label = ttk.Label(count_card, text="—", style="Count.TLabel")
-    count_label.pack(anchor="w", pady=(3, 0))
-
-    result_panel = ttk.Frame(content, style="Panel.TFrame", padding=18)
-    result_panel.pack(fill="both", expand=True)
-    ttk.Label(result_panel, text="Valid triplets", style="Panel.TLabel",
-              font=("Segoe UI", 13, "bold")).pack(anchor="w")
-    ttk.Label(result_panel, text="Each row lists the three side lengths in ascending order.",
-              style="PanelMuted.TLabel").pack(anchor="w", pady=(3, 10))
-
-    table_frame = ttk.Frame(result_panel, style="Panel.TFrame")
-    table_frame.pack(fill="both", expand=True)
-    table = ttk.Treeview(table_frame, columns=("a", "b", "c"), show="headings", height=7)
-    table.heading("a", text="Side 1")
-    table.heading("b", text="Side 2")
-    table.heading("c", text="Side 3")
-    table.column("a", anchor="center", width=120)
-    table.column("b", anchor="center", width=120)
-    table.column("c", anchor="center", width=120)
-    table.pack(side="left", fill="both", expand=True)
-    scrollbar = ttk.Scrollbar(table_frame, orient="vertical", command=table.yview)
-    scrollbar.pack(side="right", fill="y")
-    table.configure(yscrollcommand=scrollbar.set)
+    results_panel = tk.Frame(body, bg="white", padx=16, pady=14)
+    results_panel.pack(fill="both", expand=True, pady=(14, 0))
+    tk.Label(results_panel, text="Result", bg="white", fg="#183153",
+             font=("Arial", 12, "bold")).pack(anchor="w")
+    count_label = tk.Label(results_panel, text="Triangle count: —", bg="white", fg="#2563eb",
+                           font=("Arial", 18, "bold"))
+    count_label.pack(anchor="w", pady=(8, 4))
+    status_label = tk.Label(results_panel, text="Enter numbers and press Calculate.",
+                            bg="white", fg="#64748b", anchor="w")
+    status_label.pack(fill="x", pady=(0, 8))
+    triplets_box = tk.Listbox(results_panel, height=8, font=("Consolas", 11),
+                              bd=1, relief="solid", activestyle="none")
+    triplets_box.pack(fill="both", expand=True)
 
     def parse_numbers():
         raw_text = numbers_box.get("1.0", "end").strip()
@@ -212,7 +165,7 @@ def run_gui():
             raise ValueError("Enter at least one number.")
 
         values = []
-        for item in re.split(r"[,\s]+", raw_text):
+        for item in raw_text.replace(",", " ").split():
             try:
                 value = int(item)
             except ValueError:
@@ -228,8 +181,11 @@ def run_gui():
             values = parse_numbers()
             start_text = start_entry.get().strip()
             end_text = end_entry.get().strip()
-            start = int(start_text) if start_text else None
-            end = int(end_text) if end_text else None
+            try:
+                start = int(start_text) if start_text else None
+                end = int(end_text) if end_text else None
+            except ValueError:
+                raise ValueError("Start and end indexes must be whole numbers.")
 
             result = count_triangular_triplets(
                 values, start=start, end=end, return_triplets=show_triplets.get()
@@ -240,30 +196,28 @@ def run_gui():
                 count = result
                 triplets = []
 
-            for row in table.get_children():
-                table.delete(row)
+            triplets_box.delete(0, "end")
             for triplet in triplets:
-                table.insert("", "end", values=triplet)
+                triplets_box.insert("end", str(triplet))
 
-            count_label.config(text=str(count))
+            count_label.config(text=f"Triangle count: {count}")
             if not show_triplets.get():
-                status_label.config(text="Count only: the function returned an integer.", foreground="#64748b")
+                status_label.config(text="Count only: the function returned an integer.", fg="#64748b")
             elif count == 0:
-                status_label.config(text="No valid triangle triplets were found.", foreground="#64748b")
+                status_label.config(text="No valid triangle triplets were found.", fg="#64748b")
             else:
-                status_label.config(text=f"Found {count} unique triangle triplet(s).", foreground="#15803d")
+                status_label.config(text=f"Found {count} unique triangle triplet(s).", fg="#15803d")
         except ValueError as error:
-            count_label.config(text="—")
-            for row in table.get_children():
-                table.delete(row)
-            status_label.config(text=str(error), foreground="#b91c1c")
+            count_label.config(text="Triangle count: —")
+            triplets_box.delete(0, "end")
+            status_label.config(text=str(error), fg="#b91c1c")
 
     def load_example(values):
         numbers_box.delete("1.0", "end")
         numbers_box.insert("1.0", ", ".join(str(value) for value in values))
         start_entry.delete(0, "end")
         end_entry.delete(0, "end")
-        status_label.config(text="Example loaded. Select Calculate to see the result.", foreground="#64748b")
+        status_label.config(text="Example loaded. Press Calculate to see the result.", fg="#64748b")
 
     def load_count_only_example():
         load_example([3, 4, 5, 6, 10])
@@ -273,18 +227,21 @@ def run_gui():
         numbers_box.delete("1.0", "end")
         start_entry.delete(0, "end")
         end_entry.delete(0, "end")
-        count_label.config(text="—")
-        status_label.config(text="Choose an example or enter your own numbers.", foreground="#64748b")
-        for row in table.get_children():
-            table.delete(row)
+        count_label.config(text="Triangle count: —")
+        status_label.config(text="Enter numbers and press Calculate.", fg="#64748b")
+        triplets_box.delete(0, "end")
 
-    ttk.Button(button_row, text="Calculate", style="Accent.TButton", command=calculate).pack(side="right")
-    ttk.Button(button_row, text="Clear", style="Small.TButton", command=clear_form).pack(side="right", padx=(0, 8))
+    button_row = tk.Frame(input_panel, bg="white")
+    button_row.pack(fill="x")
+    tk.Button(button_row, text="Calculate", command=calculate, bg="#2563eb", fg="white",
+              activebackground="#1d4ed8", activeforeground="white", relief="flat",
+              padx=18, pady=8, font=("Arial", 10, "bold")).pack(side="left")
+    tk.Button(button_row, text="Clear", command=clear_form, padx=14, pady=7).pack(side="left", padx=8)
 
-    examples = ttk.Frame(content)
-    examples.pack(fill="x", pady=(2, 0))
-    ttk.Label(examples, text="QUICK EXAMPLES", style="Muted.TLabel",
-              font=("Segoe UI", 9, "bold")).pack(side="left", padx=(0, 10))
+    examples = tk.Frame(body, bg="#eef2f7")
+    examples.pack(fill="x", pady=(12, 0))
+    tk.Label(examples, text="Examples:", bg="#eef2f7", fg="#183153",
+             font=("Arial", 9, "bold")).pack(side="left", padx=(0, 6))
     for label, values in (
         ("Example 1", [10, 50, 1]),
         ("Corrected", [10, 2, 5, 16, 8, 20]),
@@ -292,10 +249,10 @@ def run_gui():
         ("Duplicates", [5, 5, 5, 5, 8]),
         ("Negative / zero", [-1, 0, 2, 3, 4]),
     ):
-        ttk.Button(examples, text=label, style="Small.TButton",
-                   command=lambda sample=values: load_example(sample)).pack(side="left", padx=(0, 6))
-    ttk.Button(examples, text="Count only (5)", style="Small.TButton",
-               command=load_count_only_example).pack(side="left", padx=(0, 6))
+        tk.Button(examples, text=label, command=lambda sample=values: load_example(sample),
+                  padx=7, pady=4).pack(side="left", padx=3)
+    tk.Button(examples, text="Count only (5)", command=load_count_only_example,
+              padx=7, pady=4).pack(side="left", padx=3)
 
     root.mainloop()
 
