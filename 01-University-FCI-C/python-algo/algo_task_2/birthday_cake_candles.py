@@ -1,3 +1,8 @@
+import math
+import tkinter as tk
+from tkinter import ttk
+
+
 def birthdayCakeCandles(candles):
     # Make sure the input is a non-empty list.
     if candles is None:
@@ -11,6 +16,8 @@ def birthdayCakeCandles(candles):
     for height in candles:
         if isinstance(height, bool) or not isinstance(height, (int, float)):
             raise ValueError("each candle height must be a number")
+        if not math.isfinite(height):
+            raise ValueError("candle heights must be finite numbers")
         if height <= 0:
             raise ValueError("candle heights must be greater than 0")
 
@@ -67,10 +74,6 @@ def birthdayCakeCandles(candles):
             next_candle += 1
 
     return (max_height, tallest_count, False, rearranged)
-
-
-import tkinter as tk
-from tkinter import ttk
 
 
 BACKGROUND = "#F3F6FA"
