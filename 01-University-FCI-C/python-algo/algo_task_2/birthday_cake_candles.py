@@ -2,17 +2,20 @@ import tkinter as tk
 
 
 def birthdayCakeCandles(candles):
-    # Check the list and its values.
+    # Make sure the input is a non-empty list.
+    if candles is None:
+        raise ValueError("candles cannot be None")
     if not isinstance(candles, list):
-        raise ValueError("Enter a list of candle heights.")
+        raise ValueError("candles must be a list")
     if len(candles) == 0:
-        raise ValueError("The list cannot be empty.")
+        raise ValueError("candles cannot be empty")
 
+    # Check that every candle height is a positive number.
     for height in candles:
-        if isinstance(height, bool) or not isinstance(height, (int, float)):
-            raise ValueError("Every height must be a number.")
+        if not isinstance(height, (int, float)):
+            raise ValueError("each candle height must be a number")
         if height <= 0:
-            raise ValueError("Every height must be greater than zero.")
+            raise ValueError("candle heights must be greater than 0")
 
     # Find the tallest height and count it in one loop.
     max_height = candles[0]
